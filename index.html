@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Administrativo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <h1>Painel Admin</h1>
+      <nav>
+        <button class="nav-item active" data-section="overview">Visão geral</button>
+        <button class="nav-item" data-section="users">Usuários</button>
+        <button class="nav-item" data-section="orders">Pedidos</button>
+        <button class="nav-item" data-section="settings">Configurações</button>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <h2 id="section-title">Visão geral</h2>
+        <div class="topbar-actions">
+          <input id="search" type="search" placeholder="Buscar usuário ou pedido" />
+          <button id="refresh">Atualizar</button>
+        </div>
+      </header>
+
+      <section class="cards" id="metrics"></section>
+
+      <section class="panel">
+        <h3>Receita mensal</h3>
+        <canvas id="revenueChart" width="800" height="260" aria-label="Gráfico de receita"></canvas>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h3>Últimos pedidos</h3>
+          <span id="orders-count"></span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Cliente</th>
+              <th>Status</th>
+              <th>Valor</th>
+            </tr>
+          </thead>
+          <tbody id="orders-table"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
